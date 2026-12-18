@@ -7,33 +7,19 @@ function cx(...parts: Array<string | false | null | undefined>) {
 }
 
 const V5_ID: Record<string, string> = {
-  carbon: "carbon",
+  fable52: "fable52",
+  astra63: "astra63",
+  neon: "neon",
   opus55: "opus55",
-  astra: "astra",
-  sol: "sol",
-  sonnet55: "sonnet55",
-  terra: "terra",
-  argon: "argon",
-  fable: "fable",
+  carbon: "carbon",
+  sol62: "sol62",
   kimi31: "kimi31",
-  muse: "muse",
-  haiku55: "haiku",
-  spark13r: "spark13",
-  grok47: "grok47",
-  qwen38r: "qwen38",
-  dsv41: "dsv41",
-  glm53r: "glm53",
-  gem38r: "gem38",
-  mimo: "mimo",
-  minimax: "minimax",
-  step5: "step5",
-  ling: "ling",
-  luna: "luna",
-  "spark-open": "spark-open",
-  mistral4: "mistral4",
+  dsv41214: "dsv41214",
+  ember: "ember",
+  glm54: "glm54",
 };
 
-/** 舊指數上的最高力度分數。不能和 v5 直接比。 */
+/** 舊指數上的最高力度分數。不能和 v5.1 直接比。 */
 const OLD_INDEX: Record<string, { score: number; index: string }> = {
   opus48: { score: 56, index: "v4.1" },
   gpt55: { score: 55, index: "v4.1" },
@@ -46,7 +32,7 @@ function scoreOf(id: string) {
   const current = V5_ID[id];
   if (current) {
     const model = aaiiModels.find((item) => item.id === current);
-    if (model) return { score: model.aaii, index: "v5" };
+    if (model) return { score: model.aaii, index: "v5.1" };
   }
   return OLD_INDEX[id] ?? null;
 }
@@ -79,7 +65,7 @@ export function ReleaseTimeline({
       <div>
         <h2 className="font-serif text-2xl text-fg">歷代發布</h2>
         <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted">
-          每一列右側是 AAII。標 v5 的和上面那張圖相同。標 v4.1 的是舊考卷，數字不能和 v5 直接比。沒有數字的，是這兩份指數都沒有公開分數。
+          每一列右側是 AAII。標 v5.1 的和上面那張圖相同。標 v4.1 的是更早的考卷，數字不能直接比。沒有數字的，是這份 v5.1 沒有同時公布分數和每題成本。
         </p>
       </div>
       {shown ? <ReleaseDetail item={shown} /> : <p className="text-sm text-muted">這個篩選下面沒有發布。</p>}
@@ -153,8 +139,8 @@ function ReleaseDetail({ item }: { item: Release }) {
       ) : (
         <p className="mt-4 text-sm text-muted">沒有公開的 AAII。</p>
       )}
-      {score && score.index !== "v5" ? (
-        <p className="mt-2 text-sm leading-relaxed text-faint">這是舊指數上的最高力度分數，考卷和現在的 v5 不同，不能和上面那張圖的數字直接比。</p>
+      {score && score.index !== "v5.1" ? (
+        <p className="mt-2 text-sm leading-relaxed text-faint">這是舊指數上的最高力度分數，考卷和現在的 v5.1 不同，不能和上面那張圖的數字直接比。</p>
       ) : null}
       <p className="mt-3 text-base leading-relaxed text-fg">{item.trait}</p>
     </article>

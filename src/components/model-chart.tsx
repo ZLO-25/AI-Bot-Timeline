@@ -26,35 +26,16 @@ type Props = {
 
 const SHORT: Record<string, string> = {
   fable52: "Fable 5.2",
-  astra62: "Astra 6.2",
+  "fable52-med": "Fable 中",
+  astra63: "Astra 6.3",
   neon: "Neon",
+  opus55: "Opus 5.5",
   carbon: "Carbon",
-  astra: "Astra",
   sol62: "Sol 6.2",
-  sol: "Sol",
-  sonnet55: "Sonnet 5.5",
-  hydrogen: "Hydrogen",
-  terra: "Terra",
-  argon: "Argon",
-  fable: "Fable",
   kimi31: "Kimi K3.1",
-  qwen4: "Qwen4",
-  muse: "Muse",
-  haiku: "Haiku",
-  spark13: "Spark 1.3",
-  grok47: "Grok 4.7",
-  qwen38: "Qwen3.8",
-  dsv41: "V4.1",
-  glm53: "GLM-5.3",
-  gem38: "Flash",
-  mimo: "MiMo Pro",
-  minimax: "MiniMax",
-  step5: "Step 5",
-  ling: "Ling",
-  luna: "Luna",
-  "mimo-flash": "MiMo Flash",
-  "spark-open": "Spark Open",
-  mistral4: "Mistral",
+  dsv41214: "V4.1 1214",
+  ember: "Ember 1.1",
+  glm54: "GLM-5.4",
 };
 
 function money(value: number) {
@@ -140,7 +121,7 @@ export function ModelChart({ points, selectedId, onSelect, onHover }: Props) {
               type="number"
               dataKey="cost"
               scale="log"
-              domain={[0.08, 40]}
+              domain={[0.05, 80]}
               ticks={[0.1, 0.5, 1, 5, 10]}
               tickFormatter={money}
               tick={{ fill: "var(--color-muted)", fontSize: 12 }}

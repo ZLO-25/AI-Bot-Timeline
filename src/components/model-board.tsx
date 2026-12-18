@@ -22,6 +22,7 @@ const LAB_ORDER = [
   "螞蟻",
   "百度",
   "Mistral",
+  "Amazon",
 ];
 
 function cx(...parts: Array<string | false | null | undefined>) {
@@ -36,7 +37,7 @@ export function ModelBoard() {
   const [weights, setWeights] = useState<WeightFilter>("all");
   const [region, setRegion] = useState<RegionFilter>("all");
   const [lab, setLab] = useState<string>("all");
-  const [selectedId, setSelectedId] = useState("sol");
+  const [selectedId, setSelectedId] = useState("astra63");
   const [hoverId, setHoverId] = useState<string | null>(null);
 
   const visible = useMemo(() => {
@@ -81,7 +82,7 @@ export function ModelBoard() {
   return (
     <div className="flex flex-col gap-4">
       <p className="max-w-2xl text-base leading-relaxed text-muted">
-        縱軸是 AAII，Artificial Analysis 的智力指數 v5，滿分 100，目前最高 65。橫軸是 cost per task：跑完指數裡一題的平均美元，對數刻度。左上更好。
+        縱軸是 AAII，Artificial Analysis 的智力指數 v5.1，滿分 100，目前最高 62。橫軸是 cost per task：跑完指數裡一題的平均美元，對數刻度。左上更好。
       </p>
       <div className="flex gap-2 overflow-x-auto" role="group" aria-label="篩選">
         <Filter
@@ -125,7 +126,7 @@ export function ModelBoard() {
         onHover={setHoverId}
       />
       <p className="text-sm leading-relaxed text-faint">
-        琥珀是閉源，灰綠是權重公開。這張圖是智力指數 v5。Opus 4.8、Sonnet 5 的分數是舊指數，不畫在這裡，在下面的歷代發布。
+        琥珀是閉源，灰綠是權重公開。這張圖只畫 v5.1，而且只留同時有每題成本的點。11 月的 v5.0.2 不能直接比。沒有新成本的模型仍在下面的歷代發布。
       </p>
 
       {shown ? <Detail model={shown} /> : null}
