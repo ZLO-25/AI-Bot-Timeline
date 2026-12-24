@@ -480,6 +480,37 @@ export const milestones: Milestone[] = [
     source: "xAI，Grok Bot 公開測試，2026年8月11日",
   },
   {
+    id: "harness",
+    y: 2026,
+    m: 12,
+    d: 7,
+    dateLabel: "2026年12月7日",
+    name: "Harness",
+    chartLabel: "Harness",
+    domain: "agents",
+    reach: 14,
+    capability: 8,
+    infrastructure: 16,
+    civilization: 14,
+    anchor: true,
+    summary:
+      "模型只吐出下一段文字。Harness 是包在外面的那層：迴圈、工具、權限、上下文、失敗後怎麼接。同一顆 GLM-5.3-Flash，放進 Claude Code 是 38.9，放進 Codex 是 27.8。差的不是權重。",
+    source: "Artificial Analysis Coding Agent Index v2.1，2026年12月7日的對照。軟體本身更早：Claude Code、Codex 都已在用。",
+    lesson: [
+      "代理人不是模型。模型提出要做什麼，Harness 才去讀檔、跑指令、把結果送回去，並決定什麼不准碰。Claude Code 是 Harness，裡面的 Claude 才是模型。Codex 也是另一套 Harness。",
+      "這一格的日期不是發明日。12 月 7 日的對照把同一顆模型放進十幾個 Harness：GLM-5.3-Flash 在 Claude Code 38.9、在 Codex 27.8，差 11 分；GPT-6 Luna 則是 Codex 最高。沒有一套 Harness 對所有模型都最好。",
+      "所以它不跟 Grok Bot 重複。Grok Bot 評的是工作可以交出去。這一格評的是交出去之後，分數有多少站在模型外面。能力只給 8，因為機器沒有新學會一種事。鎖定給 16，因為每次執行都要有一層 Harness，但這層可以換，不是只剩一家。後果給 14，因為被改寫的是「這分該算給誰」，不是勞動已經換了起點。那仍是 2027 的預測。",
+      "怎麼反駁：若換 Harness 之後分數幾乎不動，這一格就只是一個名字，不該單獨佔一個點。",
+    ],
+    readings: [
+      {
+        title: "同一模型、十四種 Harness（Benchgen 整理，2026年12月10日）",
+        href: "https://benchgen.com/blog/coding-agent-harness-benchmark-2026",
+        note: "數字來自 Artificial Analysis Coding Agent Index v2.1，讀取日 12 月 7 日。GLM-5.3-Flash 差 11 分，而且排名會對調。",
+      },
+    ],
+  },
+  {
     id: "agents-daily",
     y: 2027,
     m: 6,
@@ -730,8 +761,8 @@ export function yearOf(m: Milestone): number {
   return m.y + (t - start) / (end - start);
 }
 
-/** 2026-12-19，非閏年的第 353 天。 */
-export const TODAY_YEAR = 2026 + 352 / 365;
+/** 2026-12-24，非閏年的第 358 天。 */
+export const TODAY_YEAR = 2026 + 357 / 365;
 
 export const YEAR_MIN = 1943;
 export const YEAR_MAX = 2036;
