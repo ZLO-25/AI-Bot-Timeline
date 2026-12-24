@@ -109,4 +109,6 @@ export const releases: Release[] = [
   { id: "astra63", y: 2026, name: "GPT-6.3 Astra", lab: "OpenAI", region: "美國", weights: "閉源", dateLabel: "2026年12月11日", trait: "12 月的旗艦。少冠軍 1 分，每題成本低很多。API 價錢和 6.2 相同。" },
   { id: "dsv41214", y: 2026, name: "DeepSeek V4.1 Flash 1214", lab: "深度求索", region: "中國", weights: "權重公開", dateLabel: "2026年12月14日", trait: "V4.1 Flash 的 12 月權重。可寬鬆商用的開放權重裡，這次分數靠前。" },
   { id: "mistral5", y: 2026, name: "Mistral 5 Flash", lab: "Mistral", region: "歐洲", weights: "權重公開", dateLabel: "2026年12月17日", trait: "Mistral 的新 Flash。v5.1 公告是 37 分，沒有同時給每題成本，所以不畫在上面。" },
+  { id: "opus56", y: 2026, name: "Claude Opus 5.6", lab: "Anthropic", region: "美國", weights: "閉源", dateLabel: "2026年12月21日", trait: "v5.1 的新最高分，65。極高力度 62 分，每題 3.35 美元，打平貴很多的 Fable。" },
+  { id: "sonnet56", y: 2026, name: "Claude Sonnet 5.6", lab: "Anthropic", region: "美國", weights: "閉源", dateLabel: "2026年12月21日", trait: "和 Opus 5.6 同一天。59 分，和 Neon 同分。免費方案改用這一檔。" },
 ];

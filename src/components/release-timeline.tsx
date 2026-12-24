@@ -7,6 +7,8 @@ function cx(...parts: Array<string | false | null | undefined>) {
 }
 
 const V5_ID: Record<string, string> = {
+  opus56: "opus56",
+  sonnet56: "sonnet56",
   fable52: "fable52",
   astra63: "astra63",
   neon: "neon",

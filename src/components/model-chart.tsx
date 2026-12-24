@@ -25,10 +25,13 @@ type Props = {
 };
 
 const SHORT: Record<string, string> = {
+  opus56: "Opus 5.6",
+  "opus56-xh": "Opus 極高",
   fable52: "Fable 5.2",
   "fable52-med": "Fable 中",
   astra63: "Astra 6.3",
   neon: "Neon",
+  sonnet56: "Sonnet 5.6",
   opus55: "Opus 5.5",
   carbon: "Carbon",
   sol62: "Sol 6.2",

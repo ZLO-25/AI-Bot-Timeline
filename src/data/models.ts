@@ -20,9 +20,35 @@ export type AaiiPoint = {
 };
 
 export const AAII_SOURCE =
-  "Artificial Analysis Intelligence Index v5.1，2026年12月19日的公告。考卷換了 FrontierPhysics，分數比 v5.0.2 平均低約 3 分，不能和 11 月的圖直接比。每題成本是跑完這份指數一題的美元。這張圖只留公告或模型頁同時給了分數和每題成本的點。Carbon 的 55 分來自公告，每題 7.76 美元仍是上一版高力度的成本，新考卷沒有另給價錢。不是本頁重測。";
+  "Artificial Analysis Intelligence Index v5.1。2026年12月19日換考卷；Opus 5.6 與 Sonnet 5.6 的分數和每題成本來自 2026年12月22日對同一份指數的讀數。每題成本是跑完這份指數一題的美元。最高力度約 11.40 美元、Sonnet 約 7.80 美元是圖上的讀數，不是公告裡的整數報價。Carbon 的每題 7.76 美元仍是上一版高力度的成本。不是本頁重測。";
 
 export const aaiiModels: AaiiPoint[] = [
+  {
+    id: "opus56",
+    name: "Claude Opus 5.6",
+    lab: "Anthropic",
+    region: "美國",
+    weights: "閉源",
+    effort: "最高",
+    released: "2026年12月21日",
+    aaii: 65,
+    cost: 11.4,
+    chartLabel: "Opus 5.6",
+    note: "目前這張表的最高分。每題約 11.40 美元。同一模型把力度降到極高，分數是 62，每題 3.35 美元，和 Fable 的最高分一樣，大約只有十一分之一的價錢。",
+  },
+  {
+    id: "opus56-xh",
+    name: "Claude Opus 5.6",
+    lab: "Anthropic",
+    region: "美國",
+    weights: "閉源",
+    effort: "極高",
+    released: "2026年12月21日",
+    aaii: 62,
+    cost: 3.35,
+    chartLabel: "Opus 極高",
+    note: "還是 Opus 5.6。62 分、每題 3.35 美元，對上 Fable 5.2 最高力度的 62 分、32.63 美元。貴的那一端沒有買到更高的分數。",
+  },
   {
     id: "fable52",
     name: "Claude Fable 5.2",
@@ -34,7 +60,7 @@ export const aaiiModels: AaiiPoint[] = [
     aaii: 62,
     cost: 32.63,
     chartLabel: "Fable 5.2",
-    note: "v5.1 的最高分，62。每題 32.63 美元。GPT-6.3 Astra 少 1 分，每題 8.06 美元。冠軍仍在，價錢差得更開。",
+    note: "11 月起的前冠軍，仍是 62。每題 32.63 美元。Opus 5.6 的極高力度用 3.35 美元打平這個分數。",
   },
   {
     id: "fable52-med",
@@ -60,7 +86,20 @@ export const aaiiModels: AaiiPoint[] = [
     aaii: 61,
     cost: 8.06,
     chartLabel: "Astra 6.3",
-    note: "12 月 11 日的旗艦。少冠軍 1 分，每題大約四分之一。這次公告裡，性價比的前沿大多是它和 Sol 的不同力度。",
+    note: "61 分、每題 8.06 美元。12 月 21 日之後，Opus 5.6 的高力度大約 2 美元就有同樣的 61 分。貴，不再代表領先。",
+  },
+  {
+    id: "sonnet56",
+    name: "Claude Sonnet 5.6",
+    lab: "Anthropic",
+    region: "美國",
+    weights: "閉源",
+    effort: "最高",
+    released: "2026年12月21日",
+    aaii: 59,
+    cost: 7.8,
+    chartLabel: "Sonnet 5.6",
+    note: "和 Neon 同分。每題約 7.80 美元，是 12 月 22 日對圖的讀數。它成為免費方案的預設，不代表它是最便宜的 59 分。",
   },
   {
     id: "neon",
