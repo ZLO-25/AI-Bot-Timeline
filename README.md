@@ -25,6 +25,10 @@ npm run dev
 
 開發伺服器在 `http://127.0.0.1:8080`。
 
+## CI
+
+每個 pull request 和推上 `main` 會跑 [`.github/workflows/ci.yml`](.github/workflows/ci.yml)：`npm run typecheck`、`npm run build`、`npm run build:pages`。
+
 ## GitHub Pages
 
 推上 `main` 會跑 [`.github/workflows/pages.yml`](.github/workflows/pages.yml)：建置靜態頁，部署到 GitHub Pages。
